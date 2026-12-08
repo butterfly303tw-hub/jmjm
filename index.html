@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f6f1e8">
+  <meta name="description" content="六個帳本整合管理，輕鬆記錄生活收支。">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <title>日常六帳本</title>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">六</div><div><small>MY LITTLE LEDGERS</small><h1>日常六帳本</h1></div></div>
+  <button id="install" class="install-btn" hidden>安裝 APP</button>
+</header>
+<main>
+  <section id="home" class="page active">
+    <div class="welcome"><div><p class="eyebrow">把每一份收支，好好安放</p><h2>今天，也好好照顧生活。</h2></div><div class="sun-icon">☀</div></div>
+    <div class="hero">
+      <div class="hero-top"><span>六帳本整合總覽</span><span class="month-pill">本月</span></div>
+      <p class="hero-label">本月收支結餘</p><h2 id="net">NT$ 0</h2>
+      <div class="hero-stats"><div><span class="stat-icon income-icon">↙</span><div><small>收入</small><b id="income">NT$ 0</b></div></div><div><span class="stat-icon expense-icon">↗</span><div><small>支出</small><b id="expense">NT$ 0</b></div></div></div>
+    </div>
+    <div class="balance-strip"><div><small>六本帳目前總餘額</small><strong id="totalBalance">NT$ 0</strong></div><span class="balance-symbol">▤</span></div>
+    <div class="section-heading"><div><h3>我的六個帳本</h3><p>分開管理，一眼掌握</p></div><span class="tiny-tag">6 BOOKS</span></div>
+    <div id="books" class="grid"></div>
+    <div class="section-heading quick-heading"><div><h3>快速記一筆</h3><p>讓每一筆收支都有跡可循</p></div></div>
+    <div class="quick-actions"><button class="quick income-quick" onclick="openForm('收入')"><span>＋</span><div><b>記錄收入</b><small>把每份收穫記下來</small></div></button><button class="quick expense-quick" onclick="openForm('支出')"><span>－</span><div><b>記錄支出</b><small>留意日常花費</small></div></button></div>
+  </section>
+
+  <section id="list" class="page">
+    <div class="page-intro"><p class="eyebrow">TRANSACTIONS</p><h2>收支明細</h2><p>每一筆日常，都值得好好整理。</p></div>
+    <div class="filters"><select id="fb"><option value="">全部帳本</option></select><select id="ft"><option value="">全部類型</option><option>收入</option><option>支出</option><option>轉帳</option></select></div>
+    <div id="txs" class="tx-list"></div>
+  </section>
+
+  <section id="report" class="page">
+    <div class="page-intro"><p class="eyebrow">YOUR YEAR IN REVIEW</p><h2>收支報表</h2><p>從數字裡，看見生活的節奏。</p></div>
+    <div class="report-summary"><div><small>年度收入</small><b id="yi">NT$ 0</b></div><div><small>年度支出</small><b id="ye">NT$ 0</b></div></div>
+    <h3 class="subheading">每月收支</h3><div id="bars" class="bars"></div>
+    <h3 class="subheading">支出分類</h3><div id="cats" class="category-report"></div>
+  </section>
+
+  <section id="admin" class="page">
+    <div class="page-intro"><p class="eyebrow">SETTINGS & MANAGEMENT</p><h2>管理中心</h2><p>把帳本設定好，記帳就更順手。</p></div>
+    <div class="admin-profile"><div class="profile-mark">☘</div><div><b>六帳本管理</b><small>個人使用・六本帳整合</small></div><span class="profile-state">本機資料</span></div>
+    <button class="cloud-shortcut" onclick="cloudSettings()"><span class="cloud-shortcut-icon">☁</span><span><b>設定 Google 雲端同步</b><small>輸入 Apps Script 網址與存取碼，啟用跨裝置資料同步</small></span><strong>›</strong></button>
+    <div class="admin-group"><h3>帳務設定</h3><div class="menu">
+      <button onclick="manageBooks()"><span class="menu-icon">▤</span><span><b>帳本與期初餘額</b><small>管理六個帳本及起始金額</small></span><i>›</i></button>
+      <button onclick="manageAccounts()"><span class="menu-icon">▣</span><span><b>帳戶管理</b><small>現金、銀行及電子支付</small></span><i>›</i></button>
+      <button onclick="manageCats()"><span class="menu-icon">◇</span><span><b>收支分類</b><small>依照生活需求調整分類</small></span><i>›</i></button>
+      <button onclick="manageBudgets()"><span class="menu-icon">◎</span><span><b>每月預算</b><small>設定預算並比較實際支出</small></span><i>›</i></button>
+      <button onclick="transfer()"><span class="menu-icon">⇄</span><span><b>帳本轉帳</b><small>不同帳本之間的資金移轉</small></span><i>›</i></button>
+    </div></div>
+    <div class="admin-group"><h3>資料與同步</h3><div class="menu">
+      <button onclick="cloudSettings()"><span class="menu-icon cloud-icon">☁</span><span><b>雲端同步設定</b><small>連結個人 Google 試算表</small></span><i>›</i></button>
+      <button onclick="backup()"><span class="menu-icon">↥</span><span><b>資料備份／還原</b><small>匯出或匯入 JSON 備份</small></span><i>›</i></button>
+    </div></div>
+    <p class="notice">提醒：尚未完成雲端設定時，資料會保存在目前裝置的瀏覽器。更換手機前，請先備份或完成雲端同步。</p>
+    <p class="version-note">日常六帳本 · 溫暖生活版</p>
+  </section>
+</main>
+<nav class="bottom-nav">
+  <button data-page="home" class="sel"><span>⌂</span><small>總覽</small></button>
+  <button data-page="list"><span>▤</span><small>明細</small></button>
+  <button data-page="report"><span>▥</span><small>報表</small></button>
+  <button data-page="admin"><span>⚙</span><small>管理</small></button>
+</nav>
+<div id="modal" class="modal"><div class="sheet"><div class="sheethead"><div><p class="eyebrow">NEW RECORD</p><h2 id="mt">新增收支</h2></div><button onclick="closeModal()">✕</button></div><form id="form">
+  <label>選擇帳本<select id="book"></select></label><label>收支類型<select id="type" onchange="fillCats()"><option>收入</option><option>支出</option></select></label><label>日期<input id="date" type="date" required></label><label>分類<select id="cat"></select></label><label>金額<input id="amount" type="number" min="1" inputmode="numeric" placeholder="輸入金額" required></label><label>付款方式<select id="method"><option>現金</option><option>銀行轉帳</option><option>信用卡</option><option>電子支付</option></select></label><label>帳戶<select id="account"></select></label><label>摘要<input id="note" placeholder="例如：午餐、薪資" required></label><label>備註<textarea id="memo" placeholder="補充說明（選填）"></textarea></label><button class="primary">儲存紀錄</button>
+</form></div></div>
+<div id="adminmodal" class="modal"><div class="sheet"><div class="sheethead"><div><p class="eyebrow">MANAGEMENT</p><h2 id="at">管理</h2></div><button onclick="amclose()">✕</button></div><div id="abody"></div></div></div>
+<div id="toast"></div>
+<script src="app.js"></script>
+</body></html>
